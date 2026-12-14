@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>Practice 1 – Save Your Name (localStorage)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page-wrapper">
+        <a class="back-link" href="../../index.html">&larr; Back to Week 4 Home</a>
+
+        <section class="card">
+            <span class="badge">Practice Question 1 &bull; localStorage</span>
+            <h1>Save Your Name</h1>
+            <p class="subtitle">Enter your name below to save it in your browser's localStorage. It will remain saved even after reloading the page.</p>
+
+            <form id="nameForm" class="input-group" novalidate>
+                <label for="nameInput">Your Name</label>
+                <input
+                    type="text"
+                    id="nameInput"
+                    placeholder="e.g., Divya"
+                    autocomplete="name"
+                >
+                <div class="button-row">
+                    <button type="submit" id="saveBtn" class="btn btn-primary">Save Name</button>
+                    <button type="button" id="clearBtn" class="btn btn-secondary">Clear Name</button>
+                </div>
+            </form>
+
+            <p id="feedbackMessage" class="feedback" aria-live="polite"></p>
+
+            <div class="display-box" aria-live="polite">
+                <span class="display-label">Saved Status</span>
+                <p id="savedNameDisplay" class="display-value">No name saved yet.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

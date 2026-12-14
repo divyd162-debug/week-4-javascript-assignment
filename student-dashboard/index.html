@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>Student Management Dashboard – Week 4 Capstone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Mobile Top Bar -->
+        <header class="mobile-header">
+            <button type="button" id="menuToggleBtn" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                &#9776;
+            </button>
+            <span class="mobile-brand">EduAdmin Portal</span>
+        </header>
+
+        <!-- Sidebar Backdrop for Mobile -->
+        <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="sidebar" aria-label="Dashboard Navigation">
+            <div class="sidebar-header">
+                <div class="brand-logo">EA</div>
+                <div>
+                    <h2 class="brand-title">EduAdmin</h2>
+                    <p class="brand-subtitle">College Portal</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button type="button" class="nav-item active" data-section="dashboard">
+                    <span class="nav-icon" aria-hidden="true">&#9638;</span>
+                    <span>Dashboard</span>
+                </button>
+                <button type="button" class="nav-item" data-section="students">
+                    <span class="nav-icon" aria-hidden="true">&#128101;</span>
+                    <span>Manage Students</span>
+                </button>
+                <button type="button" class="nav-item" id="navAddStudentBtn">
+                    <span class="nav-icon" aria-hidden="true">&#43;</span>
+                    <span>Add Student</span>
+                </button>
+                <button type="button" class="nav-item" data-section="about">
+                    <span class="nav-icon" aria-hidden="true">&#9432;</span>
+                    <span>About / Project Info</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a class="home-link" href="../index.html">&larr; Back to Week 4 Home</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard Header -->
+            <header class="page-header">
+                <div class="page-header-text">
+                    <h1>Student Management Dashboard</h1>
+                    <p>Manage and organize student records</p>
+                </div>
+                <div class="page-header-actions">
+                    <button type="button" id="clearAllBtn" class="btn btn-outline-danger">Clear All</button>
+                    <button type="button" id="openAddModalBtn" class="btn btn-primary">+ Add Student</button>
+                </div>
+            </header>
+
+            <!-- Status / Success Notification Banner -->
+            <div id="toastBanner" class="toast-banner" role="status" aria-live="polite" hidden>
+                <span id="toastMessage"></span>
+                <button type="button" id="closeToastBtn" class="toast-close" aria-label="Dismiss message">&times;</button>
+            </div>
+
+            <!-- Section: Summary Cards (visible on Dashboard view) -->
+            <section id="summarySection" class="summary-grid" aria-label="Dashboard Statistics">
+                <article class="stat-card">
+                    <div class="stat-icon stat-blue" aria-hidden="true">&#127891;</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Students</span>
+                        <strong id="totalStudentsCount" class="stat-value">0</strong>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon stat-indigo" aria-hidden="true">&#128218;</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Courses</span>
+                        <strong id="totalCoursesCount" class="stat-value">0</strong>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon stat-teal" aria-hidden="true">&#127979;</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Departments</span>
+                        <strong id="totalDepartmentsCount" class="stat-value">0</strong>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Section: Search, Filters & Student Table (visible on Dashboard & Manage Students views) -->
+            <section id="recordsSection" class="records-section">
+                <!-- Search and Filter Panel -->
+                <div class="panel filter-panel">
+                    <div class="panel-header">
+                        <h2>Search &amp; Filter Students</h2>
+                        <span id="recordCountLabel" class="record-count">Showing 0 of 0 students</span>
+                    </div>
+
+                    <div class="filter-controls">
+                        <div class="filter-field search-field">
+                            <label for="searchInput">Search</label>
+                            <input
+                                type="text"
+                                id="searchInput"
+                                placeholder="Search by name, Student ID, or email..."
+                            >
+                        </div>
+
+                        <div class="filter-field">
+                            <label for="courseFilter">Course</label>
+                            <select id="courseFilter">
+                                <option value="">All Courses</option>
+                                <option value="BCA">BCA</option>
+                                <option value="BSc IT">BSc IT</option>
+                                <option value="BCom">BCom</option>
+                                <option value="BBA">BBA</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-field">
+                            <label for="departmentFilter">Department</label>
+                            <select id="departmentFilter">
+                                <option value="">All Departments</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Information Technology">Information Technology</option>
+                                <option value="Commerce">Commerce</option>
+                                <option value="Business Administration">Business Administration</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-field">
+                            <label for="yearFilter">Year</label>
+                            <select id="yearFilter">
+                                <option value="">All Years</option>
+                                <option value="First Year">First Year</option>
+                                <option value="Second Year">Second Year</option>
+                                <option value="Third Year">Third Year</option>
+                                <option value="Final Year">Final Year</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-actions">
+                            <button type="button" id="clearFiltersBtn" class="btn btn-secondary">Clear Filters</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Table Panel -->
+                <div class="panel table-panel">
+                    <div class="table-wrapper">
+                        <table class="student-table" id="studentTable">
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Course</th>
+                                    <th>Department</th>
+                                    <th>Year</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="emptyState" class="empty-state" hidden>
+                        <p id="emptyStateMessage" class="empty-message"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: About / Project Information -->
+            <section id="aboutSection" class="panel about-section" hidden>
+                <h2>About / Project Information</h2>
+                <p class="about-intro">
+                    This Student Management Dashboard is the Week 4 Capstone Project built using pure HTML5, CSS3, and Vanilla ES6 JavaScript without any external libraries or backend servers.
+                </p>
+
+                <div class="about-grid">
+                    <div class="about-card">
+                        <h3>Core Features</h3>
+                        <ul>
+                            <li>Create, Read, Update, and Delete (CRUD) student records</li>
+                            <li>Persistent storage using browser <code>localStorage</code> (key: <code>week4_students</code>)</li>
+                            <li>JSON serialization with <code>JSON.stringify()</code> and <code>JSON.parse()</code></li>
+                            <li>Live case-insensitive search across Name, Student ID, and Email</li>
+                            <li>Combined Course, Department, and Academic Year filtering</li>
+                        </ul>
+                    </div>
+
+                    <div class="about-card">
+                        <h3>Validation &amp; Technical Stack</h3>
+                        <ul>
+                            <li>Required-field validation and whitespace trimming</li>
+                            <li>JavaScript regular expression email validation</li>
+                            <li>Unique Student ID enforcement during Add and Edit</li>
+                            <li>Dynamic summary statistics calculated from stored records</li>
+                            <li>Responsive layout for desktop, tablet, and mobile screens</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add / Edit Student Modal -->
+    <div id="studentModal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Student</h2>
+                <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close modal">&times;</button>
+            </div>
+
+            <form id="studentForm" class="modal-form" novalidate>
+                <div id="formErrorBanner" class="form-error-banner" role="alert" hidden></div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="studentIdInput">Student ID <span class="required">*</span></label>
+                        <input type="text" id="studentIdInput" placeholder="e.g., STU001">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentNameInput">Full Name <span class="required">*</span></label>
+                        <input type="text" id="studentNameInput" placeholder="e.g., Aarav Sharma">
+                    </div>
+
+                    <div class="form-group form-group-full">
+                        <label for="studentEmailInput">Email Address <span class="required">*</span></label>
+                        <input type="email" id="studentEmailInput" placeholder="e.g., aarav@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentCourseInput">Course <span class="required">*</span></label>
+                        <select id="studentCourseInput">
+                            <option value="">Select Course</option>
+                            <option value="BCA">BCA</option>
+                            <option value="BSc IT">BSc IT</option>
+                            <option value="BCom">BCom</option>
+                            <option value="BBA">BBA</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentDepartmentInput">Department <span class="required">*</span></label>
+                        <select id="studentDepartmentInput">
+                            <option value="">Select Department</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Commerce">Commerce</option>
+                            <option value="Business Administration">Business Administration</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group form-group-full">
+                        <label for="studentYearInput">Academic Year <span class="required">*</span></label>
+                        <select id="studentYearInput">
+                            <option value="">Select Academic Year</option>
+                            <option value="First Year">First Year</option>
+                            <option value="Second Year">Second Year</option>
+                            <option value="Third Year">Third Year</option>
+                            <option value="Final Year">Final Year</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelFormBtn" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" id="saveStudentBtn" class="btn btn-primary">Save Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal for Delete / Clear All -->
+    <div id="confirmModal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+        <div class="modal-card modal-card-sm">
+            <div class="modal-header">
+                <h2 id="confirmTitle">Confirm Deletion</h2>
+                <button type="button" id="closeConfirmBtn" class="modal-close" aria-label="Close confirmation">&times;</button>
+            </div>
+            <p id="confirmMessage" class="confirm-message"></p>
+            <div class="modal-actions">
+                <button type="button" id="cancelConfirmBtn" class="btn btn-secondary">Cancel</button>
+                <button type="button" id="proceedConfirmBtn" class="btn btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

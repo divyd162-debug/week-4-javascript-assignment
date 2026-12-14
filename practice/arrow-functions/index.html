@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>Practice 4 – Arrow Function Number Filter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page-wrapper">
+        <a class="back-link" href="../../index.html">&larr; Back to Week 4 Home</a>
+
+        <section class="card">
+            <span class="badge">Practice Question 4 &bull; ES6 Arrow Functions</span>
+            <h1>Arrow Function – Number Filter</h1>
+            <p class="subtitle">Click the button below to filter the array using an ES6 arrow function inside <code>Array.prototype.filter()</code> and keep only numbers strictly greater than 50.</p>
+
+            <div class="array-box">
+                <span class="box-label">Original Array</span>
+                <p id="originalArrayDisplay" class="array-text"></p>
+                <div id="originalChips" class="chip-list"></div>
+            </div>
+
+            <button type="button" id="filterBtn" class="btn">Filter Numbers Greater Than 50</button>
+
+            <div class="array-box result-box" aria-live="polite">
+                <span class="box-label">Filtered Array (num &gt; 50)</span>
+                <p id="filteredArrayDisplay" class="array-text placeholder">Click the button above to run the filter.</p>
+                <div id="filteredChips" class="chip-list"></div>
+            </div>
+
+            <div class="code-note">
+                <code>const filteredNumbers = numbers.filter(num =&gt; num &gt; 50);</code>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
